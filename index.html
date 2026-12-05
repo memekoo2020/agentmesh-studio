@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentMesh Studio — Open Agentic Web Inspector &amp; Browser Runtime</title>
+    <meta
+      name="description"
+      content="Inspect, validate, visualize, and federate Open Agentic Websites (MVP Profile 0.3) directly in your browser with zero server-side runtime."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AM</div>
+        <div>
+          <div class="brand-name">AgentMesh Studio</div>
+          <div class="brand-sub">OPEN AGENTIC WEB • MVP PROFILE 0.3</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="mode-pill" class="pill pill-mint">Zero-Key Browser Runtime</span>
+        <button id="btn-byok" class="btn btn-secondary">Configure BYOK LLM</button>
+        <a class="btn btn-ghost" href="./agent-manifest.json" target="_blank" rel="noreferrer">
+          agent-manifest.json
+        </a>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero & URL Inspector Bar -->
+      <section class="hero-card">
+        <div class="hero-text">
+          <div class="eyebrow">BROWSER-NATIVE MULTI-AGENT INFRASTRUCTURE</div>
+          <h1>Inspect, Validate &amp; Federate Any Open Agentic Website</h1>
+          <p>
+            AgentMesh Studio is both a conforming <strong>Open Agentic Website</strong> and a reusable community
+            developer studio. Audit any site&apos;s <code>agent-manifest.json</code> and Neuro SAN graph over CORS,
+            visualize agent topology, and verify <code>sly_data</code> privacy boundaries — 100% in your browser.
+          </p>
+        </div>
+
+        <form id="inspect-form" class="inspect-bar">
+          <input
+            id="manifest-url-input"
+            type="text"
+            value="./agent-manifest.json"
+            placeholder="Paste any Open Agentic Website agent-manifest.json URL..."
+            aria-label="Manifest URL"
+          />
+          <button type="submit" class="btn btn-primary">Inspect &amp; Audit</button>
+        </form>
+
+        <div class="preset-row">
+          <span class="preset-label">Quick Presets:</span>
+          <button id="preset-self" type="button" class="chip">This Site (AgentMesh Studio)</button>
+          <button id="preset-peer" type="button" class="chip chip-peer">
+            Cross-Origin Peer: Tidewhistle Guesthouse (CORS + Consent)
+          </button>
+          <button id="preset-sly" type="button" class="chip chip-warn">
+            Test sly_data Privacy Boundary
+          </button>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Interactive Studio -->
+      <section class="studio-grid">
+        <!-- Left Column: Conformance & Live Topology -->
+        <div class="col-left">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="inspected-brand">AgentMesh Studio</h2>
+                <div id="inspected-url" class="muted mono">./agent-manifest.json</div>
+              </div>
+              <div class="score-badge">
+                <span id="score-value">100</span>
+                <span class="score-max">/100</span>
+              </div>
+            </div>
+
+            <div class="section-label">LIVE NEURO SAN AGENT TOPOLOGY</div>
+            <div id="graph-container" class="graph-box" aria-label="Agent Network Topology Graph"></div>
+
+            <div class="section-label">MVP PROFILE 0.3 CONFORMANCE CHECKS</div>
+            <ul id="checks-list" class="checks-list"></ul>
+          </div>
+        </div>
+
+        <!-- Right Column: Multi-Agent Chat & Execution Trace -->
+        <div class="col-right">
+          <div class="panel chat-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Browser Multi-Agent Console</h2>
+                <div class="muted">Front Agent: <code>mesh_orchestrator</code> • 4 Agents • 5 Site Actions</div>
+              </div>
+              <button id="btn-clear-chat" class="btn btn-ghost btn-sm" type="button">Clear</button>
+            </div>
+
+            <div class="sample-pills" id="sample-pills">
+              <button type="button" class="chip" data-q="Audit this website for Open Agentic Web MVP 0.3 conformance.">
+                Audit this site
+              </button>
+              <button type="button" class="chip" data-q="Inspect the official Tidewhistle Guesthouse reference site over CORS.">
+                Load peer site (CORS)
+              </button>
+              <button type="button" class="chip" data-q="Run a sly_data privacy boundary test to verify credentials never cross origins.">
+                Test sly_data boundary
+              </button>
+              <button type="button" class="chip" data-q="Generate a starter agent-manifest.json for my own website.">
+                Generate starter manifest
+              </button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+            <form id="chat-form" class="chat-input-row">
+              <input
+                id="chat-input"
+                type="text"
+                placeholder="Ask mesh_orchestrator to audit a URL, test sly_data, or generate a manifest..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+          </div>
+
+          <div class="panel trace-panel">
+            <div class="panel-header">
+              <h3>Live Runtime Execution Trace</h3>
+              <span class="muted mono">client-side ES module</span>
+            </div>
+            <div id="trace-log" class="trace-log"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Source Community Artifacts -->
+      <section class="panel artifacts-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Open-Source Portable Artifacts (Drop into Any Static Site)</h2>
+            <div class="muted">
+              Standard HTTPS + CORS + JSON + Browser ES Module. Zero server-side agent runtime required.
+            </div>
+          </div>
+        </div>
+        <div class="artifact-grid">
+          <a class="artifact-card" href="./agent-manifest.json" target="_blank" rel="noreferrer">
+            <div class="artifact-title">agent-manifest.json</div>
+            <div class="artifact-desc">Public machine-readable site index, peer_policy, and BYOK router metadata.</div>
+          </a>
+          <a class="artifact-card" href="./agentmesh_studio.network.json" target="_blank" rel="noreferrer">
+            <div class="artifact-title">agentmesh_studio.network.json</div>
+            <div class="artifact-desc">Resolved data-only Neuro SAN graph with 4 cooperating agents &amp; JSON Schemas.</div>
+          </a>
+          <a class="artifact-card" href="./runtime/agentic-runtime.js" target="_blank" rel="noreferrer">
+            <div class="artifact-title">runtime/agentic-runtime.js</div>
+            <div class="artifact-desc">Standalone browser runtime with consent gating, sly_data filtering, and BYOK.</div>
+          </a>
+          <a class="artifact-card" href="./site-actions.js" target="_blank" rel="noreferrer">
+            <div class="artifact-title">site-actions.js</div>
+            <div class="artifact-desc">Typed local site actions &amp; reusable MVP Profile 0.3 conformance validator.</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Consent-Gated Peer Federation Modal -->
+    <div id="consent-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <div class="modal-card">
+        <div class="eyebrow warn">TRUST BOUNDARY • VISITOR CONSENT REQUIRED</div>
+        <h3 id="consent-title">Load External Peer Agent Site?</h3>
+        <p class="muted">
+          An agent wants to fetch a public <code>agent-manifest.json</code> from another web origin over CORS.
+        </p>
+        <div class="consent-details">
+          <div><span>Target Origin:</span> <code id="consent-origin"></code></div>
+          <div><span>Request Preview:</span> <span id="consent-reason"></span></div>
+          <div><span>Private Context (sly_data):</span> <strong class="text-mint" id="consent-sly">BLOCKED (deny-by-default)</strong></div>
+        </div>
+        <div class="modal-actions">
+          <button id="consent-decline" type="button" class="btn btn-secondary">Decline</button>
+          <button id="consent-approve" type="button" class="btn btn-primary">Approve &amp; Load Peer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BYOK LLM Configuration Modal -->
+    <div id="byok-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="byok-title">
+      <div class="modal-card">
+        <div class="eyebrow">PLUGGABLE INFERENCE (BRING YOUR OWN KEY)</div>
+        <h3 id="byok-title">Configure Browser-Side LLM Router</h3>
+        <p class="muted">
+          Keys are kept strictly in your browser tab memory and are never sent to any host server or peer site.
+        </p>
+        <form id="byok-form" class="byok-form">
+          <label>
+            OpenAI-Compatible Base URL
+            <input id="byok-url" type="text" value="https://api.openai.com/v1" placeholder="https://api.openai.com/v1 or https://openrouter.ai/api/v1" />
+          </label>
+          <label>
+            Model Name
+            <input id="byok-model" type="text" value="gpt-4o-mini" placeholder="gpt-4o-mini / google/gemini-2.5-flash" />
+          </label>
+          <label>
+            API Key (optional — leave blank for Zero-Key Instant Mode)
+            <input id="byok-key" type="password" placeholder="sk-..." />
+          </label>
+          <div class="modal-actions">
+            <button id="byok-cancel" type="button" class="btn btn-secondary">Close</button>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "agentmesh_studio": {
+      "tidewhistle_guesthouse": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/examples/guesthouse_agentified/agent-manifest.json"
+    }
+  }
+}

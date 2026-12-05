@@ -1,0 +1,92 @@
+{
+  "brand": "AgentMesh Studio",
+  "networks": [
+    {
+      "name": "agentmesh_studio",
+      "front_man": "mesh_orchestrator",
+      "hocon": "./agentmesh_studio.network.json",
+      "description": "Inspect, validate, visualize, and federate Open Agentic Websites directly in the browser with MVP Profile 0.3 conformance scoring and sly_data trust-boundary enforcement.",
+      "tags": [
+        "agentified-website",
+        "developer-tool",
+        "conformance-validator",
+        "trust-mesh",
+        "mvp-0.3"
+      ],
+      "sample_queries": [
+        "Audit this website for Open Agentic Web MVP 0.3 conformance.",
+        "Inspect the official Tidewhistle Guesthouse reference site over CORS.",
+        "Run a sly_data privacy boundary test to verify credentials never cross origins.",
+        "Generate a starter agent-manifest.json for my own website."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": true,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [
+    "https://raw.githubusercontent.com",
+    "https://worldwideagenticweb.org"
+  ],
+  "peer_policy": {
+    "mode": "consent-gated",
+    "deny_origins": [],
+    "sly_data_default": "deny",
+    "note": "Loads external agent manifests only over HTTPS/CORS after explicit visitor consent. Private context (sly_data) is strictly deny-by-default across origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentmesh_studio",
+    "front_man": "mesh_orchestrator",
+    "available": false,
+    "reason": "Static GitHub Pages bundle; executes 100% in the visitor's browser with zero server-side runtime."
+  },
+  "theme": {
+    "primary": "#14F195"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentmesh_studio",
+        "front_man": "mesh_orchestrator",
+        "aliases": [
+          "agentmesh_studio",
+          "mesh_orchestrator",
+          "spec_auditor"
+        ],
+        "url": "agentmesh_studio"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "tidewhistle_guesthouse",
+        "url": "https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/examples/guesthouse_agentified/agent-manifest.json"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "inspect_agentic_site",
+      "validate_mvp_conformance",
+      "simulate_sly_data_boundary",
+      "generate_starter_manifest",
+      "highlight_graph_node"
+    ]
+  }
+}
